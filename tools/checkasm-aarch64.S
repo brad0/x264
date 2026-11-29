@@ -72,6 +72,7 @@ endfunc
 #define ARG_STACK ((8*(MAX_ARGS - 8) + 15) & ~15)
 
 function checkasm_call, export=1
+    AARCH64_SIGN_LINK_REGISTER
     stp         x29, x30, [sp, #-16]!
     mov         x29, sp
     stp         x19, x20, [sp, #-16]!
@@ -162,6 +163,7 @@ function checkasm_call, export=1
     ldp         x21, x22, [sp], #16
     ldp         x19, x20, [sp], #16
     ldp         x29, x30, [sp], #16
+    AARCH64_VALIDATE_LINK_REGISTER
     ret
 endfunc
 
